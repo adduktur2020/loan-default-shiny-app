@@ -8,7 +8,7 @@ suppressPackageStartupMessages({
   library(tidyverse)
   library(tidymodels)
   library(ranger)
-  library(vip)
+  #library(vip)
 })
 
 # ------------------------------------------------------------------------------
