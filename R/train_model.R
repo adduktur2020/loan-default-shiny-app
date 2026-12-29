@@ -8,7 +8,6 @@ suppressPackageStartupMessages({
   library(tidyverse)
   library(tidymodels)
   library(ranger)
-  #library(vip)
 })
 
 # ------------------------------------------------------------------------------
@@ -118,10 +117,13 @@ cat("\n--- Test Set Performance ---\n")
 print(bind_rows(roc_auc_val, acc_val))
 print(conf_mat_val)
 
-# Extract variable importance for the Shiny dashboard
-importance_df <- fitted_wf %>%
-  extract_fit_parsnip() %>%
-  vip::vi()
+# Extract variable importance directly from ranger (no vip package needed)
+rf_engine <- extract_fit_engine(fitted_wf)
+importance_df <- tibble(
+  Variable   = names(rf_engine$variable.importance),
+  Importance = as.numeric(rf_engine$variable.importance)
+) %>%
+  arrange(desc(Importance))
 
 # ------------------------------------------------------------------------------
 # 7. Save Artifacts for Shiny App
